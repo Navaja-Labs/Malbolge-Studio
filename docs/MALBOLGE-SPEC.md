@@ -1,47 +1,51 @@
 # Malbolge runtime specification baseline
 
-**Status:** corrected research baseline; not yet a normative conformance specification.
-
-This document records the classic Malbolge instruction decoding table separately from the source cipher table. Do not use the instruction names reported by an unverified interpreter as the authority.
+**Status:** research baseline cross-checked against the pinned `zb3/malbolge-vm` development oracle. This is not yet a normative, independently verified specification.
 
 ## 1. Classic machine model
 
 - Memory contains 59,049 cells (3^10).
-- The machine is ternary-oriented and uses a position-dependent instruction cipher.
-- Program text is loaded into the same memory later modified by execution.
-- The machine state includes memory, instruction pointer C, data pointer D, accumulator A and I/O state.
-- Execution is self-modifying: memory changes are part of the language semantics.
+- The machine has accumulator A and instruction/data pointers C and D.
+- Program text is loaded into memory, which is subsequently self-modified.
+- The instruction cipher and post-execution encryption are position-dependent.
 
-The precise source filtering, accepted character range, initial memory fill algorithm and behavior for oversized programs must be confirmed before implementation.
+Source filtering, initial memory fill, oversized-source behavior, dialect differences and I/O edge cases still require independent references and fixtures.
 
-## 2. Instruction decoding — corrected mapping
+## 2. Instruction decoding — corrected
 
-For the classic machine, decode the instruction at the current instruction pointer using:
+The classic decoder does **not** use `(memory[C] + C) % 94` as the instruction code, and it does not directly compare that result with the eight instruction numbers.
 
-`instruction = (memory[C] + C) % 94`
+The pinned oracle decodes the current instruction as:
 
-The resulting number is compared directly with the decoded instruction codes below. It is **not** an index into the `XLAT` source-encryption table.
+```js
+instruction = XLAT1[(memory[C] - 33 + C) % 94]
+```
 
-| Decoded code | Instruction | Meaning |
+The resulting character is one of `j i * p < / v o`. The positions of those characters in XLAT1 are:
+
+| XLAT1 index | Instruction | Meaning in the pinned oracle |
 |---:|:---:|---|
-| 4 | `j` | Set C from the value in memory[D]. |
-| 5 | `i` | Set D from the value in memory[D]. |
-| 23 | `*` | Rotate memory[D] right by one ternary digit and store it back. |
-| 39 | `p` | Apply the ternary crazy operation to A and memory[D], storing the result in memory[D]. |
-| 40 | `<` | Output A as a character. |
-| 62 | `/` | Read one character into A. |
-| 68 | `v` | Halt. |
-| 81 | `o` | No operation. |
+| 8 | `j` | Set D to memory[D]. |
+| 66 | `i` | Set C to memory[D]. |
+| 7 | `*` | Rotate memory[D] right by one ternary digit; store in A and memory[D]. |
+| 30 | `p` | Apply the crazy operation to A and memory[D]; store in A and memory[D]. |
+| 67 | `<` | Output A modulo 256. |
+| 85 | `/` | Read one input value into A. |
+| 49 | `v` | Halt immediately. |
+| 36 | `o` | No operation. |
 
-**Important correction to the Claude report:** the numeric codes in that report were associated with the wrong operation names. In particular, 5 is `i` (not output), 23 is `*` (not input), 39 is `p` (not rotate), 40 is `<` (not movd), 62 is `/` (not crazy), 68 is `v` (not nop), and 81 is `o` (not end). Keep this table as the single mapping used by tests and implementation.
+These are **indexes in XLAT1**, not the decoded instruction code from `(memory[C] + C) % 94`. The separate `assembly` map in the oracle maps instruction characters to these XLAT1 indexes. Keep the source cipher table, decoded instruction character, and XLAT1 index conceptually separate.
 
-The source cipher/encryption table `XLAT` is a separate mechanism. Do not substitute its entries for the decoded instruction codes.
+## 3. Transition behavior observed in the pinned oracle
 
-## 3. Instruction transition order
+The following behavior is now covered by `pnpm test:transitions`:
 
-The implementation must preserve the instruction address that was used for decoding. In particular, a jump may change the next C value, but self-modification/encryption applies to the instruction cell at the original C address, not to the jump destination.
+- `j` loads D from memory[D], after which the normal D increment occurs.
+- `i` loads C from memory[D]. In this oracle, post-instruction encryption uses the **current C after the instruction effect**, then C and D advance. This means a jump through `i` encrypts the destination cell, not the original instruction cell.
+- `<` emits A modulo 256 and then follows the ordinary post-instruction path.
+- `v` returns the halt result immediately; the ordinary encryption and pointer increments do not run.
 
-The exact sequencing of instruction effects, encryption and pointer increments, including wraparound, must be verified against a primary description and the pinned oracle before being treated as normative. Add regression tests for jump and non-jump transitions before claiming conformance.
+This records the behavior of the pinned oracle revision, not a claim that every historical Malbolge dialect behaves identically. The transition tests deliberately make the oracle behavior explicit so the earlier conflicting description cannot silently return.
 
 ## 4. Deterministic transition contract
 
@@ -61,8 +65,8 @@ A debug step may report C, D and A before/after, decoded instruction and memory 
 Before claiming conformance, specify and test:
 1. source filtering and ignored characters;
 2. source length and memory initialization;
-3. source cipher/encryption table and exact update timing;
-4. ternary rotation direction;
+3. XLAT1/XLAT2 tables and exact update timing;
+4. ternary rotation direction and accumulator effects;
 5. crazy-operation truth table and digit order;
 6. pointer wraparound and jump sequencing;
 7. input encoding and EOF;
@@ -77,7 +81,7 @@ The classic memory array is fixed at 59,049 cells. Prefer a single compact conti
 
 - Allocate VM memory once per run.
 - Keep C, D and A as scalar values.
-- Decode instructions numerically in the execution loop.
+- Decode instructions numerically or through a compact lookup table in the execution loop.
 - Make tracing opt-in; disable it by default.
 - Bound instruction count, wall time and captured output.
 - Reuse bounded I/O buffers.
@@ -92,4 +96,4 @@ The production interpreter target is Malbolge source. A temporary external refer
 
 ## 8. Exit criteria
 
-This baseline becomes normative only after every compatibility decision has a precise rule, edge cases, a cited reference and passing conformance tests.
+This baseline becomes normative only after every compatibility decision has a precise rule, an independent reference, edge cases and passing conformance tests. Passing oracle regression tests proves consistency with the pinned oracle only; it does not prove full Malbolge conformance.
