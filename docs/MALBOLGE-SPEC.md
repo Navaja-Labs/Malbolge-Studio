@@ -1,64 +1,83 @@
 # Malbolge runtime specification baseline
 
-**Status:** research baseline, not yet a conformance specification.
+**Status:** research baseline; not yet a normative conformance specification.
 
-This document defines the questions and invariants the runtime must settle before implementation. It distinguishes established language characteristics from details that still need corroboration against a primary specification and independent implementations.
+This document separates established properties of the classic machine from details that must be verified against the original language description and independently reproduced implementations. Do not fill gaps with assumptions.
 
-## 1. Machine model
+## 1. Classic machine model
 
-The classic Malbolge machine has 59,049 memory cells (3^10), uses ternary-oriented memory operations, loads program text into memory, decodes instructions according to cell position, and modifies memory during execution. The machine state must expose the instruction pointer, data pointer, accumulator, memory and I/O state.
+- Memory contains 59,049 cells (3^10).
+- The machine is ternary-oriented and uses a position-dependent instruction cipher.
+- Program text is loaded into the same memory later modified by execution.
+- The machine state includes memory, instruction pointer C, data pointer D, accumulator A and I/O state.
+- Execution is self-modifying: memory changes are part of the language semantics.
 
-The accepted source-character range, source filtering, initial memory loading, memory expansion and malformed-source behavior must be verified before they are frozen in code.
+The precise source filtering, accepted character range, initial memory fill algorithm and behavior for oversized programs must be confirmed before implementation.
 
 ## 2. Decoded instruction set
 
-The classic decoded instruction symbols include:
+The classic decoded instruction symbols are:
 
-| Symbol | Behavior to formalize |
+| Symbol | Required semantic definition |
 |---|---|
-| j | Transfer control using the current data pointer, with exact pointer-update order verified. |
-| i | Move the data pointer using the addressed memory cell, including wraparound. |
+| j | Set the instruction pointer from the data pointer cell; verify update order. |
+| i | Set the data pointer from the addressed memory cell; verify wraparound. |
 | * | Rotate the current data cell and store the result. |
-| p | Apply the ternary crazy operation to the accumulator and current data cell. |
-| < | Output the accumulator as a character. |
-| / | Read one character into the accumulator, including EOF behavior. |
-| v | Halt execution. |
+| p | Apply the ternary crazy operation to A and the current data cell. |
+| < | Output A as a character. |
+| / | Read one character into A; define EOF behavior. |
+| v | Halt. |
 | o | No operation. |
 
-These are decoded symbols, not necessarily literal source characters. A position-dependent cipher maps stored source characters to instructions. The cipher table, position arithmetic, post-instruction encryption and pointer-update order must be transcribed from a primary reference and locked by tests before implementation.
+These are decoded instruction symbols, not necessarily literal source characters. The source cipher, position arithmetic, post-instruction encryption and pointer-update order must be transcribed from a primary reference and locked by tests.
 
-## 3. State-transition contract
+## 3. Deterministic transition contract
 
-The interpreter should expose a deterministic transition function from MachineState to StepResult.
+The future runtime must expose a deterministic transition from MachineState to StepResult.
 
-StepResult must distinguish:
-- Executed: one decoded instruction completed;
-- Halted: the halt instruction was executed;
-- InputRequired: execution needs more input;
-- Fault: a defined runtime error occurred;
-- LimitReached: an execution budget was exhausted.
+StepResult distinguishes:
+- Executed: one instruction completed;
+- Halted: halt instruction executed;
+- InputRequired: execution needs input;
+- Fault: defined runtime error;
+- LimitReached: execution budget exhausted.
 
-A step should report instruction and data pointers before and after execution, decoded instruction, accumulator changes and memory writes. This forms the basis of the Studio debugger.
+A debug step may report C, D and A before/after, decoded instruction and memory writes. The normal fast path must not allocate a debug-event object per instruction.
 
 ## 4. Compatibility decisions
 
-Before claiming conformance, record explicit decisions for:
+Before claiming conformance, specify and test:
 1. source filtering and ignored characters;
 2. source length and memory initialization;
 3. ternary rotation direction;
 4. crazy-operation truth table and digit order;
-5. instruction decoding and encryption arithmetic;
+5. decoding and encryption arithmetic;
 6. pointer wraparound;
 7. input encoding and EOF;
 8. output encoding;
 9. invalid source and execution-limit behavior.
 
-Every decision needs a reference and regression test. Do not silently choose behavior where historical interpreters differ.
+Each decision requires a reference and regression fixture. Historical differences must be explicit dialect settings, not silent behavior.
 
-## 5. Implementation boundary
+## 5. Memory and performance contract
 
-The production interpreter target is Malbolge source. A temporary reference interpreter may be used outside the shipped application to validate programs and bootstrap the self-hosted implementation. Rust remains the Tauri host language; it must not become a substitute runtime.
+The classic memory array is fixed at 59,049 cells. Prefer a single compact contiguous allocation with a cell width proven sufficient by the selected specification. Avoid per-cell objects, boxed numbers, hash maps, per-instruction strings and event allocations.
 
-## 6. Exit criteria
+- Allocate VM memory once per run.
+- Keep C, D and A as scalar values.
+- Decode instructions numerically in the execution loop.
+- Make tracing opt-in; disable it by default.
+- Bound instruction count, wall time and captured output.
+- Reuse bounded I/O buffers.
+- Release the VM allocation when a run ends.
+- Never precompute or retain a full history of states in normal mode.
 
-This baseline becomes normative only when every compatibility decision has a primary or independently corroborated reference, a precise rule with edge cases, and passing conformance tests.
+The final Malbolge-native implementation must be profiled separately; these are constraints for its host and integration layers, not a claim about current runtime performance.
+
+## 6. Implementation boundary
+
+The production interpreter target is Malbolge source. A temporary external reference interpreter may be used only as a development oracle and must not be confused with the shipped runtime. Rust remains the Tauri host, not the final interpreter.
+
+## 7. Exit criteria
+
+This baseline becomes normative only after every compatibility decision has a precise rule, edge cases, a cited reference and passing conformance tests.
