@@ -18,4 +18,5 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm build
       - run: pnpm test:spec
+      - run: pnpm test:transitions
       - run: pnpm test:oracle
