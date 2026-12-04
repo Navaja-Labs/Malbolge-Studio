@@ -20,6 +20,10 @@ La aplicación usa Tauri 2. Rust se limita a la capa anfitriona de Tauri y a la 
 - Documentación y ejemplos reproducibles.
 - Objetivo multiplataforma: Linux, Windows y macOS.
 
+## Estadísticas de lenguaje en GitHub
+
+GitHub Linguist todavía no incluye Malbolge en su catálogo oficial. Por eso, aunque los archivos `.mb` son código fuente Malbolge y `.gitattributes` declara el mapeo previsto, GitHub no puede mostrar Malbolge en la barra de lenguajes y puede seguir mostrando HTML u otros lenguajes reconocidos. No ocultamos ni reclasificamos artificialmente los archivos de la interfaz para alterar las estadísticas. El cambio definitivo requiere que GitHub Linguist acepte soporte nativo para Malbolge. Seguimiento: [documentación de la limitación](docs/GITHUB-LINGUIST.md).
+
 ## Tecnologías
 
 - Interfaz: React, TypeScript y Vite.
@@ -36,7 +40,7 @@ La aplicación usa Tauri 2. Rust se limita a la capa anfitriona de Tauri y a la 
 - [Estado del runtime Malbolge](runtime/README.md)
 - [Requisitos para ejemplos](examples/README.md)
 
-Estos documentos son trabajo preparatorio: todavía no hay un intérprete funcional ni fixtures verificados.
+Estos documentos son trabajo preparatorio: todavía no hay un intérprete Malbolge-native funcional. El corpus ya ejecuta y verifica el ejemplo Hello mediante un intérprete externo fijado solo para pruebas.
 
 ## Desarrollo
 
