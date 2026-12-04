@@ -1,2 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-fn main(){claude_malbolge_lib::run();}
+
+fn main() {
+    malbolge_studio_lib::run();
+}
