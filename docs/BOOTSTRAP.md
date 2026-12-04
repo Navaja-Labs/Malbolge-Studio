@@ -7,9 +7,9 @@ A Malbolge interpreter written in Malbolge cannot execute itself until an alread
 ## Stages
 
 ### 0 — Reference oracle
-Select a reference interpreter for development and CI only. Pin an immutable revision, inspect its license, record its dialect, build requirements, invocation, stdin/stdout behavior and known deviations. Do not vendor code until its license is confirmed.
+Selected provisional oracle: [zb3/malbolge-vm](https://github.com/zb3/malbolge-vm), pinned to commit `87c8d8f3b8ff1687ab9c469e8dc8297ff3a919ae`. Its repository contains an MIT license (copyright zb3, 2015), a Node.js VM and step API. The source has been inspected for its machine model, but it has not yet been executed in this project's CI or independently checked against every historical edge case. Treat it as a provisional oracle, not as normative truth. Its JavaScript array-backed memory is for development convenience only and is not the low-memory production runtime.
 
-Candidate for review: [zb3/malbolge-vm](https://github.com/zb3/malbolge-vm) advertises an MIT license in GitHub repository metadata. Its implementation, current revision and behavioral compatibility have not yet been audited or selected as the project's oracle. [bipinu/malbolge](https://github.com/bipinu/malbolge) is another candidate, but GitHub reports no license for that repository; do not copy or redistribute it unless licensing is clarified.
+Do not vendor the implementation until the project records the required MIT notice and completes a compatibility review. [bipinu/malbolge](https://github.com/bipinu/malbolge) is another candidate, but GitHub reports no license for that repository; do not copy or redistribute it unless licensing is clarified.
 
 ### 1 — Executable semantics
 Finish the compatibility specification and produce small programs with independently reproduced expected results. Store exact source bytes, stdin, stdout, exit/termination result, oracle revision and command.
