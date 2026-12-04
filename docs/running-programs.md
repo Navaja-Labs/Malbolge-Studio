@@ -1,23 +1,20 @@
 # Ejecutar programas Malbolge
 
-Malbolge tiene varias implementaciones de intérpretes. El comportamiento y la compatibilidad pueden variar, así que registra siempre cuál utilizaste.
+La ejecución integrada todavía no está implementada. Este documento se actualizará cuando el proyecto seleccione y fije una implementación de referencia para desarrollo y pruebas.
 
-## Pasos
+## Estado actual
 
-1. Instala o localiza un intérprete de Malbolge compatible con tu sistema.
-2. Comprueba la sintaxis de invocación en la documentación de ese intérprete.
-3. Ejecuta el archivo de ejemplo `examples/hello_world.mb`.
-4. Compara la salida con el resultado esperado: `Hello World!`.
+- No se ha elegido ni fijado un intérprete de referencia.
+- No hay ejemplos .mb verificados en el repositorio.
+- El botón Run de la interfaz no ejecuta código todavía.
+- No se debe asumir que un archivo de ejemplo o una salida esperada están validados.
 
-## Notas de compatibilidad
+## Procedimiento futuro
 
-- Algunos intérpretes esperan el código como argumento y otros leen desde un archivo.
-- No añadas comentarios dentro del archivo fuente salvo que el intérprete admita comentarios.
-- Conserva el archivo `.mb` como texto plano.
-- Si el resultado difiere, anota el nombre y la versión del intérprete junto con la salida obtenida.
+1. Registrar el intérprete de referencia, su versión exacta y licencia.
+2. Documentar el comando de ejecución y cómo recibe stdin.
+3. Ejecutar cada fixture del corpus.
+4. Guardar stdout, estado de terminación y cualquier particularidad de compatibilidad.
+5. Repetir las pruebas cuando cambie el runtime del proyecto.
 
-## Registro de pruebas
-
-| Programa | Salida esperada | Estado |
-|---|---|---|
-| `hello_world.mb` | `Hello World!` | Pendiente de verificar en el intérprete elegido |
+Consulta el [plan de bootstrap](BOOTSTRAP.md) y el [corpus de conformidad](../tests/corpus/README.md).
