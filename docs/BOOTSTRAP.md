@@ -1,35 +1,30 @@
 # Malbolge bootstrap plan
 
-## Why bootstrap is necessary
+## The bootstrap problem
 
-A Malbolge interpreter written in Malbolge cannot execute itself until some working Malbolge implementation can execute that source. This is the bootstrap problem.
+A Malbolge interpreter written in Malbolge cannot execute itself until an already-working Malbolge implementation can execute that source. The bootstrap chain must be reproducible and transparent.
 
-## Staged plan
+## Stages
 
-### Stage 0 — reference oracle
+### 0 — Reference oracle
+Select a reference interpreter for development and CI only. Pin an immutable revision, inspect its license, record its dialect, build requirements, invocation, stdin/stdout behavior and known deviations. Do not vendor code until its license is confirmed.
 
-Select and pin a known reference interpreter for development and CI only. Record its upstream project, immutable revision or release, license, supported dialect, requirements, exact invocation and I/O behavior.
+Candidate for review: [zb3/malbolge-vm](https://github.com/zb3/malbolge-vm) advertises an MIT license in GitHub repository metadata. Its implementation, current revision and behavioral compatibility have not yet been audited or selected as the project's oracle. [bipinu/malbolge](https://github.com/bipinu/malbolge) is another candidate, but GitHub reports no license for that repository; do not copy or redistribute it unless licensing is clarified.
 
-No reference interpreter has been selected or vendored yet.
+### 1 — Executable semantics
+Finish the compatibility specification and produce small programs with independently reproduced expected results. Store exact source bytes, stdin, stdout, exit/termination result, oracle revision and command.
 
-### Stage 1 — executable semantics
+### 2 — Malbolge experiments
+Write tiny Malbolge programs to probe one behavior at a time. Validate them with the pinned oracle. A demonstration program is not an interpreter.
 
-Complete the runtime specification baseline, then build a small corpus of independently verified programs. Record the oracle version and expected output for every fixture.
+### 3 — Interpreter source
+Develop the interpreter implementation in Malbolge. Use the external oracle to execute it and compare it against the corpus. Keep the source, generated artifacts and bootstrap commands versioned.
 
-### Stage 2 — first Malbolge components
-
-Write and validate small Malbolge programs that exercise individual machine behaviors. Each fixture must explain its purpose. Do not label a small demonstration as a complete interpreter.
-
-### Stage 3 — interpreter source
-
-Develop the interpreter in Malbolge itself. Use the external oracle to execute it and compare behavior against the conformance corpus.
-
-### Stage 4 — self-hosting check
-
-Self-hosting is reached only when the Malbolge implementation can process its own source through the documented bootstrap process and pass the conformance suite. Record the exact reproducible command and output.
+### 4 — Self-hosting proof
+Self-hosting is achieved only when the Malbolge implementation can process its own source through a documented bootstrap chain and the resulting runtime passes the full conformance corpus. Preserve the exact commands and outputs as CI evidence.
 
 ## Non-goals
 
-- Do not quietly ship a Rust, TypeScript or Python interpreter and call it the Malbolge runtime.
-- Do not claim self-hosting based only on a launcher or tiny demonstration program.
-- Do not add unverified source snippets as working examples.
+- Do not ship a Rust, TypeScript or Python interpreter and call it the Malbolge runtime.
+- Do not describe a launcher, compiler wrapper or tiny sample as self-hosting.
+- Do not add unverified snippets as working examples.
