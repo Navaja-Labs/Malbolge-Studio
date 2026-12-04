@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "provisional-oracle-not-yet-run",
+  "oracle": {
+    "repository": "https://github.com/zb3/malbolge-vm",
+    "revision": "87c8d8f3b8ff1687ab9c469e8dc8297ff3a919ae",
+    "license": "MIT",
+    "role": "development-and-test-only",
+    "productionRuntime": false,
+    "notes": "Source inspected; not yet executed by Malbolge Studio CI or fully audited for dialect compatibility."
+  },
+  "fixtures": [
+    {
+      "source": "../../examples/hello.mb",
+      "expectedStdout": "Hello!",
+      "stdin": "",
+      "status": "pending",
+      "provenance": "https://github.com/return/malbolge"
+    }
+  ]
+}
