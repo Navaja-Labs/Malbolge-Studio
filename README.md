@@ -6,13 +6,13 @@
 
 ## Objetivo
 
-Malbolge Studio tiene como protagonista a **Malbolge**. El objetivo del proyecto es construir un entorno en el que se pueda editar, comprender, ejecutar y depurar programas Malbolge, con una ruta experimental hacia un núcleo autoalojado escrito en Malbolge.
+Malbolge es el lenguaje protagonista del proyecto. El objetivo es construir un entorno para editar, comprender, ejecutar y depurar programas Malbolge, con una ruta experimental hacia un núcleo autoalojado escrito en Malbolge.
 
-La aplicación de escritorio usa Tauri 2. Rust se limita a la capa anfitriona de Tauri y a la integración nativa; **no es el lenguaje elegido para implementar el intérprete final**.
+La aplicación usa Tauri 2. Rust se limita a la capa anfitriona de Tauri y a la integración nativa; **no es el lenguaje elegido para implementar el intérprete final**.
 
 ## Funciones previstas
 
-- Editor de archivos `.mb` y gestión de proyectos.
+- Editor de archivos .mb y gestión de proyectos.
 - Consola de entrada y salida.
 - Intérprete Malbolge y pruebas de conformidad.
 - Depurador paso a paso con registros A, C y D.
@@ -27,6 +27,15 @@ La aplicación de escritorio usa Tauri 2. Rust se limita a la capa anfitriona de
 - Capa anfitriona nativa: Rust (Tauri).
 - Lenguaje objetivo del entorno y del núcleo autoalojado: **Malbolge**.
 
+## Investigación del runtime
+
+- [Baseline de especificación](docs/MALBOLGE-SPEC.md)
+- [Plan de bootstrap y autoalojamiento](docs/BOOTSTRAP.md)
+- [Corpus de conformidad](tests/corpus/README.md)
+- [Requisitos para ejemplos](examples/README.md)
+
+Estos documentos son trabajo preparatorio: todavía no hay un intérprete funcional ni fixtures verificados.
+
 ## Desarrollo
 
 Requisitos: Node.js LTS, pnpm, Rust estable y las dependencias nativas de Tauri 2 para tu sistema.
@@ -36,7 +45,7 @@ pnpm install
 pnpm dev
 ```
 
-Aplicación de escritorio: `pnpm tauri dev`. Compilación: `pnpm tauri build`.
+Aplicación de escritorio: pnpm tauri dev. Compilación: pnpm tauri build.
 
 Consulta [desarrollo](docs/DEVELOPMENT.md), [arquitectura](docs/ARCHITECTURE.md), [notas de Malbolge](docs/malbolge-notes.md) y [roadmap](docs/ROADMAP.md).
 
@@ -48,9 +57,10 @@ Consulta [desarrollo](docs/DEVELOPMENT.md), [arquitectura](docs/ARCHITECTURE.md)
 
 ## Estructura
 
-- `src/`: interfaz React.
-- `src-tauri/`: contenedor de escritorio Tauri.
-- `examples/`: programas Malbolge.
-- `docs/`: arquitectura, desarrollo, notas del lenguaje y hoja de ruta.
+- src/: interfaz React.
+- src-tauri/: contenedor de escritorio Tauri.
+- examples/: programas Malbolge verificados.
+- tests/corpus/: pruebas de conformidad.
+- docs/: arquitectura, desarrollo, semántica y hoja de ruta.
 
 **Navaja-Labs** · Build boldly. Ship openly.
