@@ -18,7 +18,7 @@ A fixture is **pending** until its output is reproduced with the project's pinne
 
 | Program | Expected output | Status |
 |---|---|---|
-| [hello.mb](../../examples/hello.mb) | `Hello!` | Pending oracle execution |
+| [hello.mb](../../examples/hello.mb) | `Hello!\\n` | Verified by pinned oracle in CI |
 
 The source and expected output are documented by [return/malbolge](https://github.com/return/malbolge). Malbolge Studio has not yet independently reproduced the result.
 
