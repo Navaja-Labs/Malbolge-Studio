@@ -1,21 +1,35 @@
-# Claude-Malbolge
+# Malbolge Studio
 
-**Esoteric Programming Studio** — IDE multiplataforma para explorar Malbolge y otros lenguajes esotéricos.
+**Esoteric Programming Environment** — un entorno multiplataforma para escribir, estudiar y experimentar con Malbolge.
 
-> Estado: prototipo inicial de la interfaz y arquitectura de escritorio. El intérprete Malbolge y el depurador todavía no están implementados; la aplicación muestra claramente cuándo una función no está disponible.
+> **Estado actual:** prototipo de interfaz de escritorio. El editor y los paneles visuales están implementados; el intérprete, la ejecución y el depurador todavía están en desarrollo. El botón Run informa de esta limitación y no simula una ejecución.
 
-## Visión
-- IDE para Linux, Windows y macOS.
-- Editor, proyectos, consola y documentación integrada.
-- Runtime Malbolge escrito en Rust.
-- Depurador paso a paso con registros A, C, D y memoria.
-- Arquitectura extensible para Brainfuck, Befunge e INTERCAL.
+## Objetivo
 
-## Stack
-Tauri 2 · React · TypeScript · Vite · Rust.
+Malbolge Studio tiene como protagonista a **Malbolge**. El objetivo del proyecto es construir un entorno en el que se pueda editar, comprender, ejecutar y depurar programas Malbolge, con una ruta experimental hacia un núcleo autoalojado escrito en Malbolge.
+
+La aplicación de escritorio usa Tauri 2. Rust se limita a la capa anfitriona de Tauri y a la integración nativa; **no es el lenguaje elegido para implementar el intérprete final**.
+
+## Funciones previstas
+
+- Editor de archivos `.mb` y gestión de proyectos.
+- Consola de entrada y salida.
+- Intérprete Malbolge y pruebas de conformidad.
+- Depurador paso a paso con registros A, C y D.
+- Visualizador de memoria, decodificación y automodificación.
+- Documentación y ejemplos reproducibles.
+- Objetivo multiplataforma: Linux, Windows y macOS.
+
+## Tecnologías
+
+- Interfaz: React, TypeScript y Vite.
+- Aplicación de escritorio: Tauri 2.
+- Capa anfitriona nativa: Rust (Tauri).
+- Lenguaje objetivo del entorno y del núcleo autoalojado: **Malbolge**.
 
 ## Desarrollo
-Requisitos: Node.js LTS, pnpm, Rust estable y dependencias de Tauri 2 de tu sistema.
+
+Requisitos: Node.js LTS, pnpm, Rust estable y las dependencias nativas de Tauri 2 para tu sistema.
 
 ```bash
 pnpm install
@@ -24,17 +38,19 @@ pnpm dev
 
 Aplicación de escritorio: `pnpm tauri dev`. Compilación: `pnpm tauri build`.
 
-Consulta [desarrollo](docs/DEVELOPMENT.md), [arquitectura](docs/ARCHITECTURE.md) y [roadmap](docs/ROADMAP.md).
+Consulta [desarrollo](docs/DEVELOPMENT.md), [arquitectura](docs/ARCHITECTURE.md), [notas de Malbolge](docs/malbolge-notes.md) y [roadmap](docs/ROADMAP.md).
 
 ## Distribución prevista
-- Linux: AppImage, Flatpak y paquetes nativos.
+
+- Linux: AppImage y paquetes nativos; Flatpak está planificado.
 - Windows: NSIS / MSI.
 - macOS: .app / .dmg (firma y notarización requieren certificados).
 
 ## Estructura
+
 - `src/`: interfaz React.
-- `src-tauri/`: aplicación nativa Tauri/Rust.
+- `src-tauri/`: contenedor de escritorio Tauri.
 - `examples/`: programas Malbolge.
-- `docs/`: arquitectura, desarrollo y hoja de ruta.
+- `docs/`: arquitectura, desarrollo, notas del lenguaje y hoja de ruta.
 
 **Navaja-Labs** · Build boldly. Ship openly.
