@@ -28,12 +28,14 @@ assert.deepEqual([...instructions.entries()], [
   [81, 'o'],
 ]);
 
-// Verify the direct decode arithmetic independently of XLAT.
+// Exercise the position-dependent arithmetic at several instruction addresses.
 for (const [code, symbol] of instructions) {
-  const c = 0;
-  const cell = code;
-  assert.equal((cell + c) % 94, code);
-  assert.equal(instructions.get((cell + c) % 94), symbol);
+  for (const c of [0, 1, 17, 93, 94, 59048]) {
+    const cell = ((code - (c % 94)) % 94 + 94) % 94;
+    const decoded = (cell + c) % 94;
+    assert.equal(decoded, code, `decode mismatch for ${symbol} at C=${c}`);
+    assert.equal(instructions.get(decoded), symbol);
+  }
 }
 
 process.stdout.write('PASS classic decoded instruction-code table (8 instructions)\n');
