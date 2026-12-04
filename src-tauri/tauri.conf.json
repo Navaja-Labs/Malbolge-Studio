@@ -1,1 +1,33 @@
-{"$schema":"https://schema.tauri.app/config/2","productName":"Claude-Malbolge","version":"0.1.0","identifier":"org.navaja-labs.claude-malbolge","build":{"beforeDevCommand":"pnpm dev","devUrl":"http://localhost:1420","beforeBuildCommand":"pnpm build","frontendDist":"../dist"},"app":{"windows":[{"title":"Claude-Malbolge","width":1440,"height":900,"minWidth":850,"minHeight":600,"center":true}],"security":{"csp":null}},"bundle":{"active":true,"targets":["app","dmg","nsis","appimage"],"category":"DeveloperTool","shortDescription":"Esoteric Programming Studio"}}
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Malbolge Studio",
+  "version": "0.1.0",
+  "identifier": "org.navaja-labs.malbolge-studio",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Malbolge Studio",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 850,
+        "minHeight": 600,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg", "nsis", "appimage"],
+    "category": "DeveloperTool",
+    "shortDescription": "Esoteric Programming Environment"
+  }
+}
