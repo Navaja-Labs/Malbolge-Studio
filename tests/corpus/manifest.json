@@ -14,8 +14,9 @@
       "source": "../../examples/hello.mb",
       "expectedStdout": "Hello!",
       "stdin": "",
-      "status": "pending",
-      "provenance": "https://github.com/return/malbolge"
+      "status": "pending-ci",
+      "provenance": "https://github.com/return/malbolge",
+      "sha256": "2f9245e11664ed501fe3eb6320a39d2ec3e49331399ebfb8f3f046918f8cae22"
     }
   ]
 }
