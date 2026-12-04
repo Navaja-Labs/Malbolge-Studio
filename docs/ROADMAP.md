@@ -12,9 +12,9 @@
 - [x] Establish a specification research baseline.
 - [x] Define a deterministic step-result contract.
 - [x] Document compact-memory and bounded-execution requirements.
-- [ ] Audit and pin a reference interpreter and license.
+- [x] Audit and pin a provisional reference interpreter revision and MIT license (development oracle only).
 - [ ] Formalize cipher, memory fill, crazy operation and pointer ordering.
-- [ ] Execute and verify every corpus fixture against the pinned oracle.
+- [x] Execute the current corpus fixture against the pinned oracle in CI (additional coverage remains).
 
 ## 0.3 — Malbolge-native runtime
 - [ ] Develop minimal Malbolge experiments for individual machine behaviors.
