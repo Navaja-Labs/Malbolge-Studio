@@ -1,0 +1,8 @@
+# Temporary interpreter output
+*.out
+*.log
+
+# Editor and operating-system files
+.DS_Store
+.vscode/
+.idea/
