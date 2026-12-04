@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "test:oracle": "node scripts/verify-corpus.cjs",
-    "test:spec": "node tests/spec-instruction-codes.cjs"
+    "test:spec": "node tests/spec-instruction-codes.cjs",
+    "test:transitions": "node tests/oracle-transitions.cjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",
