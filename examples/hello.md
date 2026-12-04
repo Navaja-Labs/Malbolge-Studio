@@ -2,7 +2,7 @@
 
 Source: hello.mb
 
-**Expected output:** Hello!
+**Expected output:** `Hello!` followed by a line feed (`\\n`).
 
 **Provenance:** the exact source string and output are documented in the public repository [return/malbolge](https://github.com/return/malbolge), whose README presents this program as printing Hello!.
 
