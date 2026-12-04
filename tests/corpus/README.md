@@ -1,26 +1,36 @@
 # Malbolge conformance corpus
 
-This directory is reserved for small, independently verified programs and expected results.
+This directory stores small, independently verified programs and expected results.
 
 ## Fixture requirements
 
-Each fixture must record its source file, behavior under test, exact reference interpreter and version, stdin bytes, expected stdout bytes, termination status and dialect notes.
+Each fixture must record:
+- exact source file and source hash;
+- behavior under test;
+- oracle project, immutable revision and license;
+- exact invocation and environment;
+- stdin bytes and expected stdout bytes;
+- termination status and dialect notes.
 
-## Current fixtures
+A fixture is **pending** until its output is reproduced with the project's pinned oracle. An upstream README claim is useful provenance, not a passing test.
+
+## Current fixture
 
 | Program | Expected output | Status |
 |---|---|---|
-| [hello.mb](../../examples/hello.mb) | Hello! | Pending execution against a pinned oracle |
+| [hello.mb](../../examples/hello.mb) | `Hello!` | Pending oracle execution |
 
-The source and expected output are documented by the upstream [return/malbolge](https://github.com/return/malbolge) project. Malbolge Studio has not independently executed it yet.
+The source and expected output are documented by [return/malbolge](https://github.com/return/malbolge). Malbolge Studio has not yet independently reproduced the result.
 
-## Planned coverage
+## Coverage plan
 
 - source loading and ignored characters;
-- position-dependent instruction decoding;
+- position-dependent decoding and encryption;
 - every decoded instruction;
 - ternary rotation and crazy-operation truth table;
 - memory initialization and self-modification;
 - pointer wraparound;
-- character input, EOF and output;
-- halt behavior and execution limits.
+- input, EOF and output;
+- halt and execution limits.
+
+No fixture should be marked verified without a reproducible run log.
