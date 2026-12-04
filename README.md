@@ -32,6 +32,8 @@ La aplicación usa Tauri 2. Rust se limita a la capa anfitriona de Tauri y a la 
 - [Baseline de especificación](docs/MALBOLGE-SPEC.md)
 - [Plan de bootstrap y autoalojamiento](docs/BOOTSTRAP.md)
 - [Corpus de conformidad](tests/corpus/README.md)
+- [Diseño de bajo consumo de RAM](docs/LOW-MEMORY.md)
+- [Estado del runtime Malbolge](runtime/README.md)
 - [Requisitos para ejemplos](examples/README.md)
 
 Estos documentos son trabajo preparatorio: todavía no hay un intérprete funcional ni fixtures verificados.
@@ -61,6 +63,7 @@ Consulta [desarrollo](docs/DEVELOPMENT.md), [arquitectura](docs/ARCHITECTURE.md)
 - src-tauri/: contenedor de escritorio Tauri.
 - examples/: programas Malbolge verificados.
 - tests/corpus/: pruebas de conformidad.
-- docs/: arquitectura, desarrollo, semántica y hoja de ruta.
+- docs/: arquitectura, desarrollo, semántica, bajo consumo de RAM y hoja de ruta.
+- runtime/: espacio reservado para el intérprete escrito en Malbolge.
 
 **Navaja-Labs** · Build boldly. Ship openly.
