@@ -17,7 +17,7 @@
 - [x] Document compact-memory and bounded-execution requirements.
 - [x] Audit and pin a provisional reference interpreter revision and MIT license (development oracle only).
 - [ ] Formalize cipher, memory fill, crazy operation and pointer ordering.
-- [x] Execute the current corpus fixture against the pinned oracle in CI (additional coverage remains).
+- [x] Execute the current corpus fixture against the pinned oracle in CI (additional coverage remains).\n- [x] Add oracle-backed instruction decoding and transition regression tests (oracle behavior only; full conformance remains open).
 
 ## 0.3 — Malbolge-native runtime
 - [ ] Develop minimal Malbolge experiments for individual machine behaviors.
