@@ -53,6 +53,6 @@ for (const fixture of manifest.fixtures) {
     throw new Error(`Output mismatch for ${fixture.source}: expected ${JSON.stringify(fixture.expectedStdout)}, got ${JSON.stringify(output)}`);
   }
   verified++;
-  process.stdout.write(`PASS ${fixture.source} -> ${JSON.stringify(output)} (sha256 ${hash})\\n`);
+  process.stdout.write(`PASS ${fixture.source} -> ${JSON.stringify(output)} (sha256 ${hash})\n`);
 }
-process.stdout.write(`Verified ${verified} fixture(s) with the pinned development oracle.\\n`);
+process.stdout.write(`Verified ${verified} fixture(s) with the pinned development oracle.\n`);
