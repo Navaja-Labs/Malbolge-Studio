@@ -1,0 +1,2 @@
+# Keep Malbolge source files recognizable by GitHub Linguist.
+*.mb linguist-language=Malbolge
