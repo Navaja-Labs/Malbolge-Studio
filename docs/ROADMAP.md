@@ -6,7 +6,10 @@
 - [x] IDE layout and honest runtime-unavailable state.
 - [x] Malbolge Studio identity.
 - [ ] Validate builds on Linux, Windows and macOS.
-- [ ] File open/save and persistent editor state.
+- [x] Open local .mb/.malbolge/.txt files in the editor.
+- [x] Persist the current editor buffer in browser localStorage.
+- [x] Export the current buffer as a source file.
+- [ ] Multi-file project tree and native filesystem dialogs.
 
 ## 0.2 — Language specification and oracle
 - [x] Establish a specification research baseline.
