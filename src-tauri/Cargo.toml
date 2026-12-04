@@ -1,11 +1,11 @@
 [package]
-name="claude-malbolge"
+name="malbolge-studio"
 version="0.1.0"
-description="Esoteric Programming Studio"
+description="Malbolge Studio - Esoteric Programming Environment"
 authors=["Navaja-Labs"]
 edition="2021"
 [lib]
-name="claude_malbolge_lib"
+name="malbolge_studio_lib"
 crate-type=["staticlib","cdylib","rlib"]
 [build-dependencies]
 tauri-build={version="2",features=[]}
