@@ -6,9 +6,13 @@ This directory is reserved for small, independently verified programs and expect
 
 Each fixture must record its source file, behavior under test, exact reference interpreter and version, stdin bytes, expected stdout bytes, termination status and dialect notes.
 
-## Initial status
+## Current fixtures
 
-No fixture is verified yet. The project will not add guessed source strings or claim conformance without executing them against a pinned reference implementation.
+| Program | Expected output | Status |
+|---|---|---|
+| [hello.mb](../../examples/hello.mb) | Hello! | Pending execution against a pinned oracle |
+
+The source and expected output are documented by the upstream [return/malbolge](https://github.com/return/malbolge) project. Malbolge Studio has not independently executed it yet.
 
 ## Planned coverage
 
