@@ -2,7 +2,7 @@
 
 **Esoteric Programming Environment** — un entorno multiplataforma para escribir, estudiar y experimentar con Malbolge.
 
-> **Estado actual:** prototipo de interfaz de escritorio. El editor y los paneles visuales están implementados; el intérprete, la ejecución y el depurador todavía están en desarrollo. El botón Run informa de esta limitación y no simula una ejecución.
+> **Estado actual:** prototipo de interfaz de escritorio. El editor, la apertura/exportación básica de archivos y la persistencia local del búfer están implementados; el intérprete, la ejecución y el depurador todavía están en desarrollo. El botón Run informa de esta limitación y no simula una ejecución.
 
 ## Objetivo
 
@@ -12,7 +12,8 @@ La aplicación usa Tauri 2. Rust se limita a la capa anfitriona de Tauri y a la 
 
 ## Funciones previstas
 
-- Editor de archivos .mb y gestión de proyectos.
+- Editor ligero para archivos .mb, apertura y exportación de fuentes.
+- Persistencia local del búfer de edición.
 - Consola de entrada y salida.
 - Intérprete Malbolge y pruebas de conformidad.
 - Depurador paso a paso con registros A, C y D.
@@ -26,7 +27,8 @@ GitHub Linguist todavía no incluye Malbolge en su catálogo oficial. Por eso, a
 
 ## Tecnologías
 
-- Interfaz: React, TypeScript y Vite.
+- Interfaz: React, TypeScript y Vite (sin framework de editor pesado).
+- Fuentes: tipografías del sistema, sin solicitudes a Google Fonts.
 - Aplicación de escritorio: Tauri 2.
 - Capa anfitriona nativa: Rust (Tauri).
 - Lenguaje objetivo del entorno y del núcleo autoalojado: **Malbolge**.
