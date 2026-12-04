@@ -1,2 +1,5 @@
-# Keep Malbolge source files recognizable by GitHub Linguist.
-*.mb linguist-language=Malbolge
+# These overrides express the intended language mapping for repository source.
+# GitHub Linguist currently has no Malbolge language entry, so the language bar
+# cannot display Malbolge until upstream Linguist adds support for it.
+*.mb linguist-language=Malbolge linguist-detectable=true
+*.malbolge linguist-language=Malbolge linguist-detectable=true
